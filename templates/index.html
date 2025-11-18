@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictor de Calidad de Vino</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Predictor de Calidad de Vino Tinto</h1>
+        </header>
+
+        <form id="wineForm" action="/predict" method="post" class="wine-form">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="fixed_acidity">Acidez Fija:</label>
+                    <input type="number" step="0.1" id="fixed_acidity" name="fixed_acidity" 
+                           value="7.4" required>
+                    <small>Ej: 7.4</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="volatile_acidity">Acidez Volátil:</label>
+                    <input type="number" step="0.01" id="volatile_acidity" name="volatile_acidity" 
+                           value="0.70" required>
+                    <small>Ej: 0.70</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="citric_acid">Ácido Cítrico:</label>
+                    <input type="number" step="0.01" id="citric_acid" name="citric_acid" 
+                           value="0.00" required>
+                    <small>Ej: 0.00</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="residual_sugar">Azúcar Residual:</label>
+                    <input type="number" step="0.1" id="residual_sugar" name="residual_sugar" 
+                           value="1.9" required>
+                    <small>Ej: 1.9</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="chlorides">Cloruros:</label>
+                    <input type="number" step="0.001" id="chlorides" name="chlorides" 
+                           value="0.076" required>
+                    <small>Ej: 0.076</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="free_sulfur_dioxide">Dioxido de azufre Libre:</label>
+                    <input type="number" step="1" id="free_sulfur_dioxide" name="free_sulfur_dioxide" 
+                           value="11" required>
+                    <small>Ej: 11</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="total_sulfur_dioxide">Dioxido de azufre Total:</label>
+                    <input type="number" step="1" id="total_sulfur_dioxide" name="total_sulfur_dioxide" 
+                           value="34" required>
+                    <small>Ej: 34</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="density">Densidad:</label>
+                    <input type="number" step="0.0001" id="density" name="density" 
+                           value="0.9978" required>
+                    <small>Ej: 0.9978</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="pH">pH:</label>
+                    <input type="number" step="0.01" id="pH" name="pH" 
+                           value="3.51" required>
+                    <small>Ej: 3.51</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="sulphates">Sulfatos:</label>
+                    <input type="number" step="0.01" id="sulphates" name="sulphates" 
+                           value="0.56" required>
+                    <small>Ej: 0.56</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="alcohol">Alcohol:</label>
+                    <input type="number" step="0.1" id="alcohol" name="alcohol" 
+                           value="9.4" required>
+                    <small>Ej: 9.4</small>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-predict">Predecir Calidad</button>
+        </form>
+
+        <div class="info-section">
+            <h3>Valores de Referencia</h3>
+            <ul>
+                <li><strong>Calidad 3-4:</strong> Vino de baja calidad</li>
+                <li><strong>Calidad 5-6:</strong> Vino de calidad media</li>
+                <li><strong>Calidad 7-8:</strong> Vino de alta calidad</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

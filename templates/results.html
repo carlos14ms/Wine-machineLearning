@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado - Predictor de Vino</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Resultado de la Predicción del vino segun los datos que ingresaste:</h1>
+        </header>
+
+        <div class="result-card">
+            <div class="prediction-result">
+                <h2>Calidad Predicha: <span class="prediction-value">{{ prediction }}</span>/10</h2>
+                <p class="quality-message">{{ message }}</p>
+            </div>
+
+            <div class="features-used">
+                <h3>Características utilizadas:</h3>
+                <ul>
+                    <li>Acidez Fija: {{ features.fixed_acidity }}</li>
+                    <li>Acidez Volátil: {{ features.volatile_acidity }}</li>
+                    <li>Alcohol: {{ features.alcohol }}</li>
+                </ul>
+            </div>
+
+            <div class="actions">
+                <a href="/" class="btn-back">Realizar otra predicción</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
